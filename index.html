@@ -6,20 +6,11 @@
   <title>PeteTok — Peter Lian Portfolio</title>
   <meta name="description" content="Peter Lian's TikTok-inspired personal portfolio: projects, experience, startups, and contact." />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="gym-mini-game.css?v=3" />
   <link rel="apple-touch-icon" sizes="180x180" href="public/external/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="public/external/favicon-32x32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="public/external/favicon-16x16.png" />
 <link rel="manifest" href="site.webmanifest" />
   <style>
-    .bio a {
-  color: #20d5ec;
-  text-decoration: none;
-}
-
-.bio a:hover {
-  text-decoration: underline;
-}
     :root{--bg:#000;--panel:#121212;--panel2:#1f1f1f;--text:#fff;--muted:#a8a8a8;--line:#2a2a2a;--pink:#fe2c55;--cyan:#25f4ee;--sidebar:224px;--top:60px}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
@@ -37,28 +28,52 @@
     .nav-item{height:48px;display:flex;align-items:center;gap:14px;padding:0 12px;border-radius:8px;font-weight:700;font-size:16px;margin-bottom:2px;cursor:pointer}.nav-item i{font-size:21px;width:24px;text-align:center}.nav-item:hover,.nav-item.active{background:#1f1f1f}.nav-item.active{color:var(--pink)}
     .sidebar-divider{height:1px;background:var(--line);margin:18px 8px}.sidebar-label{color:#8a8a8a;font-size:13px;font-weight:700;padding:0 12px 10px}.following{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:8px}.following:hover{background:#1a1a1a}.following .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink));display:grid;place-items:center;font-weight:900;color:#111}.following small{display:block;color:#888;margin-top:2px}.sidebar-footer{font-size:12px;color:#666;padding:20px 12px 30px;line-height:1.7}.webring{display:flex;align-items:center;gap:10px;margin:12px 0}.webring a{color:#fff;font-size:18px;display:inline-flex;align-items:center;justify-content:center}.webring img{width:24px;height:auto;opacity:.85;display:block}.webring a:hover img{opacity:1}
     main{margin-left:var(--sidebar);padding-top:var(--top);min-height:100vh}
-    .category-strip{position:sticky;top:var(--top);z-index:30;background:rgba(0,0,0,.94);backdrop-filter:blur(10px);padding:12px 18px;display:flex;gap:10px;overflow:auto;border-bottom:1px solid rgba(255,255,255,.04)}
+    .category-strip{position:sticky;top:var(--top);z-index:30;background:black;scrollbar-width:none;padding:12px 18px;display:flex;gap:10px;overflow:auto;border-bottom:1px solid rgba(255,255,255,.04)}
     .category{white-space:nowrap;padding:8px 16px;border-radius:9px;background:#252525;border:0;color:#fff;font-weight:700;cursor:pointer}.category:hover{background:#353535}.category.active{background:#fff;color:#000}
-    .content{max-width:1320px;margin:auto;padding:22px 20px 60px}
-    .profile-hero{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:22px 4px 28px;border-bottom:1px solid var(--line)}
+    .content{max-width:1320px;margin:auto;padding:0 20px 60px}
+    .profile-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
     .profile-avatar{width:118px;height:118px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--cyan),#fff,var(--pink));box-shadow:0 0 30px rgba(37,244,238,.12)}.profile-avatar-inner{height:100%;border-radius:50%;background:#191919;display:grid;place-items:center;font-size:42px;font-weight:900;overflow:hidden}.profile-avatar-inner img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-    .profile-copy h1{font-size:34px;line-height:1.15}.handle{margin-top:5px;color:#d8d8d8;font-weight:700}.bio{max-width:730px;color:#bcbcbc;margin-top:11px;line-height:1.55}.stats{display:flex;gap:24px;margin-top:14px}.stat strong{display:block;font-size:18px}.stat span{font-size:13px;color:#969696}.profile-actions{display:flex;gap:10px;align-self:start}.follow-btn{background:var(--pink);border:0;color:#fff;border-radius:6px;padding:11px 24px;font-weight:800;cursor:pointer}.outline-btn{background:transparent;border:1px solid #4b4b4b;color:#fff;border-radius:6px;padding:10px 14px;cursor:pointer}.follow-btn:hover{background:#eb234b}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:30px 0 16px}.section-head h2{font-size:22px}.section-head span{color:#888;font-size:14px}.section-head-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.sort-wrap{position:relative;display:flex;align-items:center}.sort-wrap i{position:absolute;left:12px;color:#bbb;font-size:13px;pointer-events:none}.sort-select{appearance:none;-webkit-appearance:none;background:#252525;color:#fff;border:1px solid transparent;border-radius:9px;padding:8px 32px 8px 34px;font-weight:700;cursor:pointer;outline:0;background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear-gradient(135deg,#bbb 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}.sort-select:hover{background-color:#353535}.sort-select:focus-visible{border-color:#777}
+    .profile-copy h1{font-size:30px;line-height:1.15}.handle{margin-top:4px;font-size:14px;color:#d8d8d8;font-weight:700}.bio{font-size:14px;color:#bcbcbc;margin-top:8px;line-height:1.45}.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:330px;margin-top:10px}.stat strong{display:block;font-size:18px}.stat span{font-size:13px;color:#969696}.profile-actions{display:flex;gap:10px;align-self:start}.follow-btn{background:var(--pink);border:0;color:#fff;border-radius:6px;padding:11px 24px;font-weight:800;cursor:pointer}.outline-btn{background:transparent;border:1px solid #4b4b4b;color:#fff;border-radius:6px;padding:10px 14px;cursor:pointer}.follow-btn:hover{background:#eb234b}
+    .section-head{display:flex;justify-content:space-between;align-items:center;margin:16px 0 12px}.section-head h2{font-size:22px}.section-head span{color:#888;font-size:14px}.section-head-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.sort-wrap{position:relative;display:flex;align-items:center}.sort-wrap i{position:absolute;left:12px;color:#bbb;font-size:13px;pointer-events:none}.sort-select{appearance:none;-webkit-appearance:none;background:#252525;color:#fff;border:1px solid transparent;border-radius:9px;padding:8px 32px 8px 34px;font-weight:700;cursor:pointer;outline:0;background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear-gradient(135deg,#bbb 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}.sort-select:hover{background-color:#353535}.sort-select:focus-visible{border-color:#777}
     .video-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-    .video-card{position:relative;min-height:355px;border-radius:10px;overflow:hidden;background:#181818;border:1px solid #222;cursor:pointer;isolation:isolate;transition:transform .2s,border-color .2s}.video-card:hover{transform:translateY(-4px);border-color:#555}.video-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.03) 35%,rgba(0,0,0,.92) 100%);z-index:-1}
-    .video-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 20% 10%,var(--accent1),transparent 42%),radial-gradient(circle at 80% 60%,var(--accent2),transparent 45%),linear-gradient(160deg,#171717,#050505)}
-    .video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.video-card .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.95));z-index:-1}
+    .post{position:relative;min-width:0}    .video-card{display:flex;flex-direction:column;justify-content:space-between;position:relative;height:100%;min-height:355px;border-radius:10px;overflow:hidden;background:#181818;border:1px solid #222;cursor:pointer;isolation:isolate;transition:transform .2s,border-color .2s}.video-card:hover{transform:translateY(-2px);border-color:#555}
+    .video-bg{display:grid;place-items:center;padding-bottom:100px;font-size:54px;font-weight:900;position:absolute;inset:0;z-index:-2;background:linear-gradient(150deg,var(--accent1),var(--accent2))}
+    .video-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.video-card .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.8) 58%,#050505);z-index:-1}
     .video-top{display:flex;justify-content:space-between;padding:14px}.badge{background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 9px;font-size:11px;font-weight:800}.views{font-size:13px;text-shadow:0 1px 3px #000}
-    .video-info{position:absolute;left:14px;right:54px;bottom:15px}.video-info h3{font-size:18px;line-height:1.25;margin-bottom:6px}.video-info p{font-size:13px;color:#dedede;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.tag{font-size:11px;background:rgba(255,255,255,.13);padding:4px 7px;border-radius:4px}
-    .video-actions{position:absolute;right:10px;bottom:12px;display:flex;flex-direction:column;gap:12px;align-items:center}.action-bubble{width:36px;height:36px;border-radius:50%;background:rgba(30,30,30,.88);display:grid;place-items:center}.action-bubble:hover{background:var(--pink)}
-    .wide-card{grid-column:span 2}.wide-card .video-info{right:90px}.wide-card .video-info h3{font-size:24px}
+    .video-info{padding:60px 14px 14px;overflow-wrap:anywhere}.video-info h3{font-size:18px;line-height:1.25;margin-bottom:6px}.video-info p{font-size:13px;color:#dedede;line-height:1.4;margin-top:5px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}.tag{font-size:11px;background:rgba(255,255,255,.13);padding:4px 7px;border-radius:4px}
+    .wide-card{grid-column:span 2}.wide-card h3{font-size:23px}
+    .more{position:absolute;right:10px;bottom:10px;border-radius:50%;background:#161616;border:1px solid #666;color:white;width:36px;height:36px;cursor:pointer}
+    .post .video-info{padding-right:52px}
+    dialog{margin:auto;color:white;background:#171717;border:1px solid #444;border-radius:12px;padding:24px;width:min(92vw,480px)}
+    dialog::backdrop{background:#000b}
+    dialog p{margin:10px 0;color:#ddd;line-height:1.5}
+    dialog .more{top:12px}dialog h2{margin-right:32px}
+    html{scroll-padding-top:125px}
+    .searchbar,.searchbar input,.contact-panel>*{min-width:0}
+    .profile-actions a{height:42px;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s}
+    .outline-btn:hover,.more:hover{background:#333}
     .empty{grid-column:1/-1;padding:60px;text-align:center;color:#888;border:1px dashed #333;border-radius:12px}
     .contact-panel{margin-top:34px;background:#101010;border:1px solid var(--line);border-radius:12px;padding:24px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px}.contact-copy h2{font-size:28px}.contact-copy p{color:#aaa;margin-top:10px;line-height:1.6}.social-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.social-pill{padding:9px 12px;border:1px solid #3b3b3b;border-radius:7px}.social-pill:hover{border-color:#777}.contact-form{display:grid;gap:12px}.contact-form input,.contact-form textarea{width:100%;background:#202020;border:1px solid #373737;border-radius:7px;color:#fff;padding:12px;outline:0}.contact-form input:focus,.contact-form textarea:focus{border-color:#777}.contact-form button{justify-self:start;background:var(--pink);color:#fff;border:0;border-radius:7px;padding:11px 22px;font-weight:800;cursor:pointer}
     .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
     .mobile-nav{display:none}
-    @media(max-width:1100px){.video-grid{grid-template-columns:repeat(3,1fr)}.wide-card{grid-column:span 1}.profile-hero{grid-template-columns:auto 1fr}.profile-actions{grid-column:2}}
-    @media(max-width:800px){:root{--sidebar:0px}.sidebar{display:none}.topbar{padding:0 12px}.brand{min-width:auto}.brand span{display:none}.top-actions{min-width:auto}.top-actions .hide-mobile{display:none}.searchbar{margin:0}.content{padding:12px 10px 90px}.video-grid{grid-template-columns:repeat(2,1fr);gap:9px}.video-card{min-height:310px}.profile-hero{grid-template-columns:84px 1fr;gap:14px}.profile-avatar{width:84px;height:84px}.profile-copy h1{font-size:25px}.stats{gap:12px;flex-wrap:wrap}.profile-actions{grid-column:1/-1}.contact-panel{grid-template-columns:1fr}.mobile-nav{position:fixed;display:flex;justify-content:space-around;align-items:center;bottom:0;left:0;right:0;height:62px;background:#080808;border-top:1px solid var(--line);z-index:60}.mobile-nav a{font-size:20px}.mobile-nav .create{width:42px;height:28px;border-radius:8px;background:linear-gradient(90deg,var(--cyan) 0 48%,var(--pink) 52%);display:grid;place-items:center}.mobile-nav .create i{background:#fff;color:#000;width:30px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:14px}}
-    @media(max-width:520px){.video-grid{grid-template-columns:1fr 1fr}.video-card{min-height:270px}.video-info h3{font-size:15px}.video-info p{display:none}.category-strip{padding-left:10px}.profile-copy .bio{font-size:13px}.top-actions{display:none}}
+    @media(max-width:1210px){.video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide-card{grid-column:span 1}.wide-card h3{font-size:18px}}
+    @media(max-width:1130px){.profile-hero{grid-template-columns:auto minmax(0,1fr);row-gap:12px}.profile-actions{grid-column:2}}
+    @media(max-width:960px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-panel{grid-template-columns:1fr}}
+    @media(max-width:800px){:root{--sidebar:0px}.sidebar{display:none}.topbar{padding:0 12px}.brand{min-width:auto}.brand span{display:none}.top-actions{min-width:auto}.top-actions .hide-mobile{display:none}.searchbar{margin:0}.content{padding:0 12px 90px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.video-card{min-height:310px}.profile-hero{grid-template-columns:84px 1fr;gap:14px}.profile-avatar{width:84px;height:84px}.profile-copy h1{font-size:25px}.stats{gap:12px;flex-wrap:wrap}.contact-panel{grid-template-columns:1fr}.mobile-nav{position:fixed;display:flex;justify-content:space-around;align-items:center;bottom:0;left:0;right:0;height:62px;background:#080808;border-top:1px solid var(--line);z-index:60}.mobile-nav a{font-size:20px}.mobile-nav .create{width:42px;height:28px;border-radius:8px;background:linear-gradient(90deg,var(--cyan) 0 48%,var(--pink) 52%);display:grid;place-items:center}.mobile-nav .create i{background:#fff;color:#000;width:30px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:14px}}
+    @media(max-width:600px){
+      .profile-copy{display:contents}.profile-avatar{grid-row:span 2;width:68px;height:68px;padding:3px}
+      .profile-hero{grid-template-columns:68px minmax(0,1fr);gap:4px 12px;padding:14px 0}
+      .handle{margin:0;font-size:13px}.bio,.stats,.profile-actions{grid-column:1/-1}
+      .stats{max-width:none;margin:8px 0;text-align:center}.follow-btn{flex:1}
+      .category-strip{padding:10px}.category{font-size:14px;padding:8px 12px}
+      .section-head h2{font-size:17px}.sort-select{font-size:12px}
+      .top-actions,.video-info .tags,.video-info .summary{display:none}
+      .video-card{min-height:250px}.video-info h3{font-size:15px}
+      .post .video-info{padding:52px 10px}.video-info p{font-size:12px}
+      .video-top{padding:7px;flex-wrap:wrap;gap:4px}.badge,.views{font-size:10px}
+      .contact-panel{padding:14px}.stat span{font-size:12px}
+    }
+    @media(max-width:360px){.stats{gap:2px}.section-head{flex-wrap:wrap;gap:5px}}
   </style>
 </head>
 <body>
@@ -67,7 +82,6 @@
     <div class="searchbar"><input id="globalSearch" type="search" placeholder="Search Peter's projects, skills, or experience" aria-label="Search portfolio"><button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></div>
     <div class="top-actions"><a class="icon-btn hide-mobile" href="https://github.com/PLIAN78" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a class="icon-btn hide-mobile" href="https://www.linkedin.com/in/yishuolian/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><button class="icon-btn" id="themePulse" aria-label="Animate theme"><i class="fa-solid fa-bolt"></i></button></div>
   </header>
-
   <aside class="sidebar">
     <nav>
       <a class="nav-item active" href="#top" data-nav-filter="all"><i class="fa-solid fa-house"></i>For You</a>
@@ -95,103 +109,77 @@
       © 2026 PeteTok
     </div>
   </aside>
-
   <main id="top">
     <div class="category-strip" id="filters">
-      <button class="category active" data-filter="all">All</button><button class="category" data-filter="internship">Internships</button><button class="category" data-filter="experience">Experience</button><button class="category" data-filter="hustle">Hustles</button><button class="category" data-filter="project">Projects</button><button class="category" data-filter="web3">Web3</button><button class="category" data-filter="ml">AI / ML</button><button class="category" data-filter="fullstack">Full-Stack</button><button class="category" data-filter="ar">AR / XR</button>
+      <button class="category active" data-filter="all">All</button>
+      <button class="category" data-filter="internship">Internships</button>
+      <button class="category" data-filter="experience">Experience</button>
+      <button class="category" data-filter="project">Projects</button>
+      <button class="category" data-filter="ml">AI / ML</button>
+      <button class="category" data-filter="fullstack">Full-Stack</button>
+      <button class="category" data-filter="web3">Web3</button>
+      <button class="category" data-filter="ar">AR / XR</button>
+      <button class="category" data-filter="hustle">Hustles</button>
     </div>
-
     <div class="content">
       <section class="profile-hero">
         <div class="profile-avatar"><div class="profile-avatar-inner"><img src="public/profile.jpg" alt="Peter Lian" width="110" height="110"></div></div>
-        <div class="profile-copy"><h1>Peter Lian <i class="fa-solid fa-circle-check" style="font-size:17px;color:#20d5ec"></i></h1><div class="handle">@peterlian.dev · Computer Science @ University of Waterloo</div><p class="bio">Fall 2026 software co-op at Caivan / ABIC in Ottawa. I build full-stack products, AI/ML experiments, AR/XR experiences, and Web3 systems—and I also grow technical communities through BuildBane, <a
-      href="https://app.backboard.io/signup?ref=20A2I80P"
-      target="_blank"
-      rel="noopener noreferrer"
-    >Backboard.io</a>, and Hack the Valley. Varsity fencer, entrepreneur, and hackathon builder.</p><div class="stats"><div class="stat"><strong>10+</strong><span>Projects</span></div><div class="stat"><strong>5+</strong><span>Teams & communities</span></div><div class="stat"><strong>4</strong><span>Focus areas</span></div><div class="stat"><strong>Fall ’26</strong><span>Caivan · Ottawa</span></div></div></div>
-        <div class="profile-actions"><a class="follow-btn" href="https://drive.google.com/file/d/1fMhVVewLpnuU04fq77oEHgQ5htbbU8tZ/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i> Résumé</a><a class="outline-btn" href="https://github.com/PLIAN78" target="_blank"><i class="fa-brands fa-github"></i></a><a class="outline-btn" href="https://www.linkedin.com/in/yishuolian/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        <div class="profile-copy"><h1>Peter Lian <i class="fa-solid fa-circle-check" style="font-size:17px;color:var(--cyan)"></i></h1><div class="handle">@peterlian.dev · Computer Science @ University of Waterloo</div><p class="bio">Software developer, venture scout &amp; varsity fencer.<br>Previously at Caivan / ABIC. Building with AI and full-stack technologies.</p>
+          <div class="stats">
+            <div class="stat"><strong id="projectsCount">9</strong><span>Projects</span></div>
+            <div class="stat"><strong id="communityCount">5+</strong><span>Communities</span></div>
+            <div class="stat"><strong id="focusCount">4</strong><span>Focus Areas</span></div>
+          </div>
+        </div>
+        <div class="profile-actions"><a class="follow-btn" href="https://drive.google.com/file/d/1fMhVVewLpnuU04fq77oEHgQ5htbbU8tZ/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i> Résumé</a><a aria-label="GitHub" class="outline-btn" href="https://github.com/PLIAN78" target="_blank"><i class="fa-brands fa-github"></i></a><a aria-label="LinkedIn" class="outline-btn" href="https://www.linkedin.com/in/yishuolian/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></div>
       </section>
-      <button class="gym-launcher" type="button" data-gym-open aria-controls="winter-arc-drawer" aria-expanded="false" title="Open Peter Clicker (drag to move)">
-        <i class="fa-solid fa-grip-vertical gym-grip" aria-hidden="true"></i><i class="fa-solid fa-dumbbell"></i><span>Winter Arc</span><small>play</small>
-      </button>
-
-      <aside class="gym-drawer" id="winter-arc-drawer" aria-hidden="true" aria-labelledby="winterArcTitle">
-        <div class="gym-drawer-head">
-          <div class="gym-drawer-copy"><div class="gym-kicker">Winter Arc</div><h2 id="winterArcTitle">Peter Clicker</h2></div>
-          <div class="gym-mode bulk" data-gym-mode>BULK 🥩</div>
-          <div class="gym-window-actions">
-            <button class="gym-window-btn" type="button" data-gym-expand aria-label="Open full game view" title="Full play view"><i class="fa-solid fa-expand"></i></button>
-            <button class="gym-window-btn" type="button" data-gym-close aria-label="Close Winter Arc" title="Close"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-        </div>
-        <div class="gym-card" id="winter-arc-game">
-          <div class="gym-compact-stats" aria-label="Current game stats">
-            <div class="gym-mini-stat"><span>LEVEL</span><strong data-gym-level>1</strong></div>
-            <div class="gym-mini-stat"><span>MUSCLE</span><strong data-gym-muscle>18</strong></div>
-            <div class="gym-mini-stat"><span>BELLY</span><strong data-gym-fat>4</strong></div>
-            <div class="gym-mini-stat"><span>FEEDS</span><strong class="tiny"><b data-gym-feed-count>0</b>/<b data-gym-feed-need>10</b></strong></div>
-          </div>
-          <div class="gym-layout">
-            <aside class="gym-panel gym-panel-left" aria-label="Game progress">
-              <div class="gym-panel-title">Progress</div>
-              <div><div class="gym-level-number">LEVEL <span data-gym-level>1</span></div><div class="gym-substat">GYM ARC <span data-gym-arc>1</span></div></div>
-              <div><div class="gym-progress"><span data-gym-progress></span></div><div class="gym-progress-copy"><span><b data-gym-feed-count>0</b> / <b data-gym-feed-need>10</b> feeds</span><span>next form</span></div></div>
-              <div class="gym-message" data-gym-message>Pick a food, then click the arena to feed Peter.</div>
-              <button class="gym-reset" type="button" data-gym-reset>Reset run</button>
-            </aside>
-            <div class="gym-arena" data-gym-arena role="button" tabindex="0" aria-label="Click or tap here to throw the selected food toward Peter">
-              <div class="gym-instruction">CLICK / TAP TO THROW</div>
-              <div class="gym-character-wrap"><img class="gym-character" data-gym-character src="public/gym/peter-stage-0.png" alt="Cartoon Peter showing the current gym progression stage"></div>
-              <div class="gym-projectiles" data-gym-projectiles aria-hidden="true"></div>
-              <div class="gym-prestige" data-gym-prestige><div class="gym-prestige-box"><h3>FINAL FORM UNLOCKED</h3><p>Winter Arc complete. Prestige and start the next gym arc.</p><button type="button" data-gym-prestige-button>Start Gym Arc 2 →</button></div></div>
-            </div>
-            <aside class="gym-panel gym-panel-right" aria-label="Character stats">
-              <div class="gym-stat-row"><div class="gym-stat-top"><span class="gym-stat-name">MUSCLE</span><span class="gym-stat-value" data-gym-muscle>18</span></div><div class="gym-meter gym-meter-muscle"><span data-gym-muscle-bar></span></div><div class="gym-label">GAINZ</div></div>
-              <div class="gym-stat-row"><div class="gym-stat-top"><span class="gym-stat-name">BELLY</span><span class="gym-stat-value" data-gym-fat>4</span></div><div class="gym-meter gym-meter-fat"><span data-gym-fat-bar></span></div><div class="gym-label" data-gym-fat-label>LEAN</div></div>
-              <div class="gym-selected"><div class="gym-panel-title">Selected food</div><strong data-gym-selected>🥤 Protein Shake</strong><small data-gym-selected-effect>+2 muscle · +1 bulk</small></div>
-            </aside>
-            <div class="gym-message" data-gym-message>Pick a food, then click the arena to feed Peter.</div>
-          </div>
-          <div class="gym-food-zone">
-            <div class="gym-food-zone-head"><span>Fuel</span><span>Unlocks as you level</span><button class="gym-reset" type="button" data-gym-reset style="display:none">Reset</button></div>
-            <div class="gym-food-bar" data-gym-foods aria-label="Select food"></div>
-          </div>
-          <div class="sr-only" data-gym-live aria-live="polite"></div>
-        </div>
-      </aside>
-
-      <section id="projects"><div class="section-head"><div class="section-head-left"><h2>Featured posts</h2><span>Click any card to open the project</span></div><label class="sort-wrap"><span class="sr-only">Sort posts</span><i class="fa-solid fa-arrow-down-wide-short"></i><select class="sort-select" id="sortSelect"><option value="featured">Featured</option><option value="internship">Internships</option><option value="project">Projects</option><option value="experience">Experience</option><option value="hustle">Hustles</option><option value="az">A–Z</option><option value="clicks">Most clicked</option></select></label></div><div class="video-grid" id="portfolioGrid"></div></section>
-
-      <section id="contact" class="contact-panel"><div class="contact-copy"><h2>Let's build something worth posting.</h2><p>Reach out about software engineering, fintech, Web3, AI, startups, campus partnerships, sponsorships, hackathons, or collaborations. I am especially interested in product-building and community opportunities connected to Waterloo, BuildBane, Backboard.io, and the broader Canadian tech ecosystem.</p><div class="social-row"><a class="social-pill" href="https://github.com/PLIAN78" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a><a class="social-pill" href="https://www.linkedin.com/in/yishuolian/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a><a class="social-pill" href="https://devpost.com/lianpeter1225" target="_blank"><i class="fa-solid fa-code"></i> Devpost</a><a class="social-pill" href="https://www.tiktok.com/@pierre.l35" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></div></div><form class="contact-form" action="https://formspree.io/f/mdalerpp" method="POST"><input name="name" placeholder="Your name" required><input type="email" name="email" placeholder="Your email" required><textarea name="message" rows="5" placeholder="Tell me what you want to build..." required></textarea><button type="submit">Send message</button></form></section>
+      <section id="projects"><div class="section-head"><div class="section-head-left"><h2>Featured posts</h2></div><label class="sort-wrap"><span class="sr-only">Sort posts</span><i class="fa-solid fa-arrow-down-wide-short"></i><select class="sort-select" id="sortSelect"><option value="featured">Featured</option><option value="internship">Internships</option><option value="project">Projects</option><option value="experience">Experience</option><option value="hustle">Hustles</option><option value="az">A–Z</option><option value="clicks">Most clicked</option></select></label></div><div class="video-grid" id="portfolioGrid"></div></section>
+      <dialog id="details" aria-labelledby="detailTitle">
+        <form method="dialog"><button class="more" aria-label="Close details">×</button></form>
+        <h2 id="detailTitle"></h2><p></p><p></p><div class="tags"></div>
+      </dialog>
+      <section id="contact" class="contact-panel"><div class="contact-copy"><h2>Let's build something worth posting.</h2><p>Get in touch about software roles, startup ideas or hackathons.</p><div class="social-row"><a class="social-pill" href="https://github.com/PLIAN78" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a><a class="social-pill" href="https://www.linkedin.com/in/yishuolian/" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a><a class="social-pill" href="https://devpost.com/lianpeter1225" target="_blank"><i class="fa-solid fa-code"></i> Devpost</a><a class="social-pill" href="https://www.tiktok.com/@pierre.l35" target="_blank"><i class="fa-brands fa-tiktok"></i> TikTok</a></div></div><form class="contact-form" action="https://formspree.io/f/mdalerpp" method="POST"><input name="name" placeholder="Your name" required><input type="email" name="email" placeholder="Your email" required><textarea name="message" rows="5" placeholder="Tell me what you want to build..." required></textarea><button type="submit">Send message</button></form></section>
     </div>
   </main>
-
-  <nav class="mobile-nav"><a href="#top"><i class="fa-solid fa-house"></i></a><a href="projects"><i class="fa-regular fa-compass"></i></a><a href="#contact" class="create"><i class="fa-solid fa-plus"></i></a><a href="https://github.com/PLIAN78"><i class="fa-brands fa-github"></i></a><a href="https://www.linkedin.com/in/yishuolian/"><i class="fa-regular fa-user"></i></a></nav>
-
+  <nav class="mobile-nav"><a href="#top"><i class="fa-solid fa-house"></i></a><a href="#projects"><i class="fa-regular fa-compass"></i></a><a href="#contact" class="create"><i class="fa-solid fa-plus"></i></a><a href="https://github.com/PLIAN78"><i class="fa-brands fa-github"></i></a><a href="https://www.linkedin.com/in/yishuolian/"><i class="fa-regular fa-user"></i></a></nav>
   <script>
     const items = [
-      {title:'Caivan / ABIC',key:'caivan',subtitle:'Software Co-op · Fall 2026 · Ottawa',desc:'Designing and developing web apps, desktop apps, and plugins across the business value chain. The role focuses on diagnosing complex business-logic issues, collaborating with stakeholders, contributing to large shared software projects, maintaining applications, documenting requirements, and resolving bugs using .NET/C#, Node.js/TypeScript, Azure DevOps, Vercel, SQL, and PostgreSQL.',type:'internship',cats:['fullstack'],tags:['.NET','C#','Node.js','TypeScript','Azure DevOps','PostgreSQL'],href:'https://abicbuilds.com/',img:'peterlian-card-images_1/Caivan.png',a:'#f4c542',b:'#1b2a41'},
-      {title:'BuildBane',subtitle:'Software Engineering & Growth · Current',desc:'Shipping product features while also supporting growth, user acquisition, and the community around a platform that helps builders find collaborators and launch projects.',type:'experience',cats:['fullstack'],tags:['Next.js','GraphQL','Growth','Product'],href:'https://www.buildbane.com/',img:'peterlian-card-images_1/BB.png',a:'#25f4ee',b:'#174a5b'},
-      {title:'Backboard.io',subtitle:'Campus Ambassador · University of Waterloo',desc:'Creating campus-focused content, representing Backboard.io at Waterloo, and organizing events that introduce students to the platform and its AI infrastructure.',type:'experience',cats:['fullstack'],tags:['Campus','Content','Events','AI'],href:'https://backboard.io/',img:'peterlian-card-images_1/backboard_io_logo.jpeg',a:'#8f6cff',b:'#17122e'},
-      {title:'Hack the Valley',subtitle:'Sponsorship Coordinator · Current',desc:'Building sponsor relationships, coordinating outreach, and helping secure the partnerships and resources needed to deliver Hack the Valley.',type:'experience',cats:[],tags:['Sponsorship','Partnerships','Outreach','Hackathons'],href:'https://hackthevalley.io/',img:'peterlian-card-images_1/original.png',a:'#fe2c55',b:'#32121d'},
-      {title:'PivotHacks',subtitle:'Organizer · Sept 13, 2026 · Waterloo Tech Week',desc:'Organized PivotHacks, a 12-hour adaptive hackathon where every team is forced to rethink and pivot their solution mid-event. Backed by Waterloo Tech Week.',type:'experience',cats:[],tags:['Organizer','Hackathons','Community','Waterloo'],href:'https://pivothacks.site/',img:'peterlian-card-images_1/pivothacks.png',a:'#f08a4b',b:'#5b4bc4'},
-      {title:'Experience Driven',subtitle:'Front-End Developer · Co-op',desc:'Shipped production UI and polished real customer-facing front-end experiences.',type:'internship',cats:['fullstack'],tags:['Co-op','Frontend','UI'],href:'https://experiencedriven.ca/',img:'peterlian-card-images_1/ED.png',a:'#725cff',b:'#122343'},
-      {title:'Global Spark',subtitle:'Software Contributor',desc:'Contributed to portal experiences and internal web tools. Kept here as part of my broader experience, while my current focus is Waterloo, BuildBane, Backboard.io, Hack the Valley, and Caivan.',type:'experience',cats:['fullstack'],tags:['Frontend','Product','Web'],href:'https://globalspark.world/',img:'peterlian-card-images_1/GS.png',a:'#555',b:'#222'},
-      {title:'University of Waterloo Fencing',subtitle:'Varsity Athlete · Foil',desc:'Training and competing as a University of Waterloo varsity fencer while balancing academics, software projects, and community leadership.',type:'experience',cats:[],tags:['Varsity Athlete','Fencing','Teamwork','Discipline'],href:'https://athletics.uwaterloo.ca/sports/fencing/roster/peter-lian/12592',img:'peterlian-card-images_1/headshot.png',a:'#f6c500',b:'#111111'},
-      {title:'MacroHRL',subtitle:'Published at CUCAI 2026 · Hierarchical RL research',desc:'Co-authored paper on a hierarchical reinforcement learning framework for risk-aware portfolio management. A PPO meta-controller picks the macro regime (bull, bear, crisis, sideways) from CPI, VIX, and yield-curve signals, while specialized PPO sub-agents handle daily allocation to minimize drawdown.',type:'project',cats:['ml'],tags:['Reinforcement Learning','PPO','Python','Research'],href:'https://github.com/PLIAN78/MacroHRL',img:'peterlian-card-images_1/cucai.png',a:'#2bb3c0',b:'#163743'},
-      {title:'Carify',subtitle:'Web3 car reputation layer',desc:'Verifiable claims and evidence anchored by cryptographic hashes on Solana.',type:'project',cats:['web3','fullstack'],tags:['Solana','Next.js','MongoDB'],href:'https://devpost.com/software/carify-5vx3cb',img:'peterlian-card-images_1/CXC.png',a:'#14f195',b:'#5c28d9'},
-      {title:'PuckSense',subtitle:'AI hockey tactical analyzer',desc:'Computer vision pipeline that analyzes hockey video and turns play into tactical insight.',type:'project',cats:['ml'],tags:['OpenCV','Python','LLM'],href:'https://devpost.com/software/pucksense',img:'peterlian-card-images_1/HTV.png',a:'#2f6fff',b:'#db1f32'},
-      {title:'Frefey',subtitle:'AI fencing video analysis',desc:'Frame extraction and action detection for fencing clips and touch analysis.',type:'project',cats:['ml'],tags:['Sports CV','Python','OpenCV'],href:'https://github.com/PLIAN78/Freffy',img:'peterlian-card-images_1/F.png',a:'#e9e9e9',b:'#ff315d'},
-      {title:'IKEA AR Furniture Placer',subtitle:'AR/XR product experience',desc:'Place and preview 3D furniture in real space through an AR workflow.',type:'project',cats:['ar'],tags:['Unity','ARCore','3D'],href:'https://github.com/PLIAN78/Furniture-project-',img:'peterlian-card-images_1/IKEA.png',a:'#ffda1a',b:'#0752a0'},
-      {title:'KnowYouFans',subtitle:'YouTube audience intelligence',desc:'Summarizes comments, sentiment, and themes so creators understand their audience faster.',type:'project',cats:['ml','fullstack'],tags:['NLP','LLM','Web'],href:'https://knowyoufans.live/',img:'peterlian-card-images_1/KYF.png',a:'#ff0033',b:'#251418'},
-      {title:'AutoTrust',subtitle:'Car trust and reputation platform',desc:'A vertical SaaS concept for verifiable vehicle history, claims, and trust scoring.',type:'project',cats:['web3','fullstack'],tags:['Node.js','MongoDB','Product'],href:'https://devpost.com/software/standard-hardware-challenge-autotrust',img:'peterlian-card-images_1/UTRA.png',a:'#25f4ee',b:'#333'},
-      {title:'Fantasy Founders',subtitle:'Fantasy sports for the next tech boom',desc:'Draft founders and tech personalities like a fantasy league.',type:'project',cats:['fullstack'],tags:['Node.js','MongoDB','LLM'],href:'https://github.com/PLIAN78/GOONHack',img:'peterlian-card-images_1/GH.png',a:'#fdc830',b:'#f37335'},
-      {title:'Blue Pig',subtitle:'Make saving feel immediately rewarding',desc:'A playful system that counters impulsive spending with positive reinforcement for saving.',type:'project',cats:['fullstack'],tags:['Hardware','3D Printing','Fintech'],href:'https://devpost.com/software/blue-pig',img:'peterlian-card-images_1/HTN.png',a:'#5ad9ff',b:'#ff74b8'},
-      {title:'AI Ventura',subtitle:'AI education startup',desc:'Co-founded an initiative that teaches elementary students about AI.',type:'hustle',cats:['ml'],tags:['Startup','Education','Marketing'],href:'https://www.linkedin.com/company/ai-ventura',img:'peterlian-card-images_1/AV.png',a:'#7658ff',b:'#1b103c'},
-      {title:'MasterBlue',subtitle:'Drone business',desc:'Selling and distributing drones while learning hands-on entrepreneurship.',type:'hustle',cats:[],tags:['Hardware','Business','Drones'],href:'https://www.facebook.com/profile.php?id=100089709436861',img:'peterlian-card-images_1/MB.png',a:'#29a6ff',b:'#0e2f47'},
-      {title:'KrocoPrint',subtitle:'3D printing startup',desc:'Custom gadgets, prototypes, and small-batch products made through 3D printing.',type:'hustle',cats:[],tags:['3D Printing','Startup','Hardware'],href:'https://krocoprint.com/',img:'peterlian-card-images_1/KP.png',a:'#31d48d',b:'#0d382c'}
+      {title:'Caivan / ABIC',key:'caivan',subtitle:'Student Developer, Business Engineering · Sep – Dec 2026 · Ottawa',detail:'Developed business applications and plugins with .NET, C#, Node.js and TypeScript. Debugged business logic, documented requirements and worked with SQL, PostgreSQL, Azure DevOps and Vercel.',desc:'Built an AI code review bot for CaivanOS.',type:'internship',cats:['fullstack'],tags:['.NET','C#','Node.js','TypeScript','Azure DevOps','PostgreSQL'],href:'https://abicbuilds.com/',img:'peterlian-card-images_1/Caivan.png',a:'#f4c542',b:'#1b2a41'},
+      {title:'Flashpoint Capital',subtitle:'Venture Scout · Nov 2026 – Present',desc:'I scout startups for Flashpoint Capital.',type:'experience',cats:[],tags:['Startups','Venture Capital'],href:'https://www.linkedin.com/in/yishuolian/',a:'#993151',b:'#1e1633'},
+      {title:'BuildBane',community:true,subtitle:'Software Engineering & Growth · Current',desc:'I build features that help people find collaborators and launch projects.',type:'experience',cats:['fullstack'],tags:['Next.js','GraphQL','Growth','Product'],href:'https://www.buildbane.com/',img:'peterlian-card-images_1/BB.png',a:'#25f4ee',b:'#174a5b'},
+      {title:'Backboard.io',community:true,subtitle:'Former Campus Ambassador · Waterloo',desc:'Hosted campus events and introduced students to AI tools.',type:'experience',cats:['fullstack'],tags:['Campus','Content','Events','AI'],href:'https://backboard.io/',img:'peterlian-card-images_1/backboard_io_logo.jpeg',a:'#8f6cff',b:'#17122e'},
+      {title:'Hack the Valley',community:true,subtitle:'Former Sponsorship Coordinator',desc:'Coordinated outreach and helped secure hackathon sponsors.',type:'experience',cats:[],tags:['Sponsorship','Partnerships','Outreach','Hackathons'],href:'https://hackthevalley.io/',img:'peterlian-card-images_1/original.png',a:'#fe2c55',b:'#32121d'},
+      {title:'PivotHacks',community:true,subtitle:'Organizer · Sept 13, 2026 · Waterloo Tech Week',desc:'Organized a 12-hour hackathon where teams changed direction midway.',type:'experience',cats:[],tags:['Organizer','Hackathons','Community','Waterloo'],href:'https://pivothacks.site/',img:'peterlian-card-images_1/pivothacks.png',a:'#f08a4b',b:'#5b4bc4'},
+      {title:'Experience Driven',subtitle:'Front-End Developer · Co-op',desc:'Built customer-facing web interfaces.',type:'internship',cats:['fullstack'],tags:['Co-op','Frontend','UI'],href:'https://experiencedriven.ca/',img:'peterlian-card-images_1/ED.png',a:'#725cff',b:'#122343'},
+      {title:'Global Spark',community:true,subtitle:'Software Contributor',desc:'Worked on the portal and internal web tools.',type:'experience',cats:['fullstack'],tags:['Frontend','Product','Web'],href:'https://globalspark.world/',img:'peterlian-card-images_1/GS.png',a:'#555',b:'#222'},
+      {title:'University of Waterloo Fencing',community:true,subtitle:'Varsity Athlete · Foil',desc:'I compete in foil for Waterloo.',type:'experience',cats:[],tags:['Varsity Athlete','Fencing','Teamwork','Discipline'],href:'https://athletics.uwaterloo.ca/sports/fencing/roster/peter-lian/12592',img:'peterlian-card-images_1/headshot.png',a:'#f6c500',b:'#111111'},
+      {title:'MacroHRL',subtitle:'Published at CUCAI 2026 · Hierarchical RL research',detail:'A PPO controller identifies market regimes using CPI, VIX and yield curves. Specialized agents allocate the portfolio daily to limit drawdowns.',desc:'Co-authored research on using reinforcement learning to limit portfolio drawdowns.',type:'project',cats:['ml'],tags:['Reinforcement Learning','PPO','Python','Research'],href:'https://github.com/PLIAN78/MacroHRL',img:'peterlian-card-images_1/cucai.png',a:'#2bb3c0',b:'#163743'},
+      {title:'Carify',subtitle:'Web3 car reputation layer',desc:'Anchors vehicle records on Solana so buyers can verify claims.',type:'project',cats:['web3','fullstack'],tags:['Solana','Next.js','MongoDB'],href:'https://devpost.com/software/carify-5vx3cb',img:'peterlian-card-images_1/CXC.png',a:'#14f195',b:'#5c28d9'},
+      {title:'PuckSense',subtitle:'AI hockey tactical analyzer',desc:'Uses computer vision to analyze hockey tactics from game footage.',type:'project',cats:['ml'],tags:['OpenCV','Python','LLM'],href:'https://devpost.com/software/pucksense',img:'peterlian-card-images_1/HTV.png',a:'#2f6fff',b:'#db1f32'},
+      {title:'Frefey',subtitle:'AI fencing video analysis',desc:'Detects actions in fencing footage to review touches.',type:'project',cats:['ml'],tags:['Sports CV','Python','OpenCV'],href:'https://github.com/PLIAN78/Freffy',img:'peterlian-card-images_1/F.png',a:'#e9e9e9',b:'#ff315d'},
+      {title:'IKEA AR Furniture Placer',subtitle:'AR/XR product experience',desc:'Previews 3D furniture in your room using ARCore.',type:'project',cats:['ar'],tags:['Unity','ARCore','3D'],href:'https://github.com/PLIAN78/Furniture-project-',img:'peterlian-card-images_1/IKEA.png',a:'#ffda1a',b:'#0752a0'},
+      {title:'KnowYouFans',subtitle:'YouTube audience intelligence',desc:'Groups YouTube comments by theme and sentiment.',type:'project',cats:['ml','fullstack'],tags:['NLP','LLM','Web'],href:'https://knowyoufans.live/',img:'peterlian-card-images_1/KYF.png',a:'#ff0033',b:'#251418'},
+      {title:'AutoTrust',subtitle:'Car trust and reputation platform',desc:'Combines vehicle history and verified claims into a trust score.',type:'project',cats:['web3','fullstack'],tags:['Node.js','MongoDB','Product'],href:'https://devpost.com/software/standard-hardware-challenge-autotrust',img:'peterlian-card-images_1/UTRA.png',a:'#25f4ee',b:'#333'},
+      {title:'Fantasy Founders',subtitle:'Fantasy sports for the next tech boom',desc:'Draft tech founders in a fantasy league.',type:'project',cats:['fullstack'],tags:['Node.js','MongoDB','LLM'],href:'https://github.com/PLIAN78/GOONHack',img:'peterlian-card-images_1/GH.png',a:'#fdc830',b:'#f37335'},
+      {title:'Blue Pig',subtitle:'Make saving feel immediately rewarding',desc:'Rewards saving to curb impulse purchases.',type:'project',cats:['fullstack'],tags:['Hardware','3D Printing','Fintech'],href:'https://devpost.com/software/blue-pig',img:'peterlian-card-images_1/HTN.png',a:'#5ad9ff',b:'#ff74b8'},
+      {title:'AI Ventura',subtitle:'AI education startup',desc:'Co-founded a program that teaches AI to elementary students.',type:'hustle',cats:['ml'],tags:['Startup','Education','Marketing'],href:'https://www.linkedin.com/company/ai-ventura',img:'peterlian-card-images_1/AV.png',a:'#7658ff',b:'#1b103c'},
+      {title:'MasterBlue',subtitle:'Drone business',desc:'I sell and distribute drones.',type:'hustle',cats:[],tags:['Hardware','Business','Drones'],href:'https://www.facebook.com/profile.php?id=100089709436861',img:'peterlian-card-images_1/MB.png',a:'#29a6ff',b:'#0e2f47'},
+      {title:'KrocoPrint',subtitle:'3D printing startup',desc:'Prints custom gadgets, prototypes and small batches.',type:'hustle',cats:[],tags:['3D Printing','Startup','Hardware'],href:'https://krocoprint.com/',img:'peterlian-card-images_1/KP.png',a:'#31d48d',b:'#0d382c'}
     ];
     const grid=document.getElementById('portfolioGrid');
+    document.getElementById('projectsCount').textContent=String(items.filter(x=>x.type==='project').length);
+    const communities=items.filter(x=>x.community).length;
+    document.getElementById('communityCount').textContent=communities>=5?'5+':String(communities);
+    document.getElementById('focusCount').textContent=String(new Set(items.flatMap(x=>x.cats)).size);
+    const details=document.getElementById('details');
+    function showDetails(x){
+      details.querySelector('h2').textContent=x.title;
+      const [role,description]=details.querySelectorAll('p');
+      role.textContent=x.subtitle;
+      description.textContent=[x.desc,x.detail].filter(Boolean).join(' ');
+      details.querySelector('.tags').textContent=x.tags.join(' · ');
+      details.showModal();
+    }
     const search=document.getElementById('globalSearch');
     const sortSelect=document.getElementById('sortSelect');
     let active='all';
@@ -210,12 +198,41 @@
     function countClick(x){const key=cardKey(x);if(clicks[key]!==undefined){clicks[key]++;showClicks(key)}fetch(`${COUNTER_API}/hit/${COUNTER_NS}/${key}`,{keepalive:true}).then(r=>r.ok?r.json():null).then(d=>{if(d){clicks[key]=d.value;showClicks(key)}saveClicks()}).catch(()=>{})}
     const byType=t=>(x,y)=>(y.type===t)-(x.type===t);
     const sorters={featured:null,internship:byType('internship'),project:byType('project'),experience:byType('experience'),hustle:byType('hustle'),az:(x,y)=>x.title.localeCompare(y.title),clicks:(x,y)=>(clicks[cardKey(y)]||0)-(clicks[cardKey(x)]||0)};
-    function render(){const q=search.value.trim().toLowerCase();const data=items.filter(x=>{const matchFilter=active==='all'||x.type===active||x.cats.includes(active);const hay=[x.title,x.subtitle,x.desc,x.type,...x.cats,...x.tags].join(' ').toLowerCase();return matchFilter&&(!q||hay.includes(q))});const sorter=sorters[sortSelect.value];if(sorter)data.sort(sorter);grid.innerHTML='';if(!data.length){grid.innerHTML='<div class="empty">No posts match that search.</div>';return}data.forEach((x,i)=>{const card=document.createElement('a');card.className='video-card '+(i===0&&active==='all'?'wide-card':'');card.href=x.href;card.target='_blank';card.rel='noreferrer';card.style.setProperty('--accent1',x.a);card.style.setProperty('--accent2',x.b);const imageMarkup=x.img?`<img src="${x.img}" alt="${x.title}" onerror="this.remove()">`:'';const typeLabels={internship:'INTERNSHIP',experience:'EXPERIENCE',hustle:'HUSTLE',project:'PROJECT'};card.innerHTML=`<div class="video-bg"></div>${imageMarkup}<div class="scrim"></div><div class="video-top"><span class="badge">${typeLabels[x.type]||x.type.toUpperCase()}</span><span class="views" title="Clicks"><i class="fa-solid fa-arrow-pointer"></i> <span data-clicks="${cardKey(x)}">${fmtClicks(clicks[cardKey(x)])}</span></span></div><div class="video-info"><h3>${x.title}</h3><p><b>${x.subtitle}</b><br>${x.desc}</p><div class="tags">${x.tags.map(t=>`<span class="tag">#${t.replaceAll(' ','')}</span>`).join('')}</div></div><div class="video-actions"><span class="action-bubble"><i class="fa-solid fa-heart"></i></span><span class="action-bubble"><i class="fa-solid fa-comment"></i></span><span class="action-bubble"><i class="fa-solid fa-share"></i></span></div>`;card.addEventListener('click',()=>countClick(x));card.addEventListener('auxclick',e=>{if(e.button===1)countClick(x)});grid.appendChild(card)})}
+    function render(){const q=search.value.trim().toLowerCase();
+      const data=items.filter(x=>{const matchFilter=active==='all'||x.type===active||x.cats.includes(active);
+      const hay=[x.title,x.subtitle,x.desc,x.detail,x.type,...x.cats,...x.tags].join(' ').toLowerCase();
+      return matchFilter&&(!q||hay.includes(q))});
+      const sorter=sorters[sortSelect.value];
+      if(sorter)data.sort(sorter);
+      grid.innerHTML='';
+      if(!data.length){grid.innerHTML='<div class="empty">No posts match that search.</div>';
+      return}data.forEach((x,i)=>{const card=document.createElement('a');
+      const post=document.createElement('article');
+      post.className='post '+(i===0&&active==='all'?'wide-card':'');
+      card.className='video-card';
+      card.href=x.href;
+      card.target='_blank';
+      card.rel='noreferrer';
+      card.style.setProperty('--accent1',x.a);
+      card.style.setProperty('--accent2',x.b);
+      const imageMarkup=x.img?`<img src="${x.img}" alt="${x.title}" onerror="this.remove()">`:'';
+      const typeLabels={internship:'INTERNSHIP',experience:'EXPERIENCE',hustle:'HUSTLE',project:'PROJECT'};
+      card.innerHTML=`<div class="video-bg" aria-hidden="true">${x.img?"":x.title.split(" ").map(word=>word[0]).join("")}</div>${imageMarkup}<div class="scrim"></div><div class="video-top"><span class="badge">${typeLabels[x.type]||x.type.toUpperCase()}</span><span class="views" title="Clicks"><i class="fa-solid fa-arrow-pointer"></i> <span data-clicks="${cardKey(x)}">${fmtClicks(clicks[cardKey(x)])}</span></span></div><div class="video-info"><h3>${x.title}</h3><p><b>${x.subtitle}</b></p><p class="summary">${x.desc}</p><div class="tags">${x.tags.slice(0,2).map(t=>`<span class="tag">#${t.replaceAll(' ','')}</span>`).join('')}</div></div>`;
+      card.addEventListener('click',()=>countClick(x));
+      card.addEventListener('auxclick',e=>{if(e.button===1)countClick(x)});
+      post.append(card);
+      const more=document.createElement('button');
+      more.className='more';
+      more.textContent='•••';
+      more.setAttribute('aria-label','Details for '+x.title);
+      more.addEventListener('click',()=>showDetails(x));
+      post.append(more);
+      grid.append(post);
+    })}
     document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));btn.classList.add('active');active=btn.dataset.filter;render()}));search.addEventListener('input',render);sortSelect.addEventListener('change',render);
     document.querySelectorAll('.nav-item').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));link.classList.add('active');const navFilter=link.dataset.navFilter;if(navFilter){active=navFilter;document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.filter===navFilter));render();}}));
     document.getElementById('themePulse').addEventListener('click',()=>{document.documentElement.animate([{filter:'hue-rotate(0deg)'},{filter:'hue-rotate(25deg)'},{filter:'hue-rotate(0deg)'}],{duration:650})});
     render();loadClicks();
   </script>
-  <script src="gym-mini-game.js?v=2"></script>
 </body>
 </html>
