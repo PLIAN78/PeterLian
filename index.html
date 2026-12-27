@@ -71,20 +71,38 @@
       .follow-btn{flex:1}
       .category-strip{padding:10px}.category{font-size:14px;padding:8px 12px}
       .section-head h2{font-size:17px}.sort-select{font-size:12px}
-      .top-actions,.video-info .tags,.video-info .summary{display:none}
+      .topbar{gap:10px}.video-info .tags,.video-info .summary{display:none}
       .video-card{min-height:250px}.video-info h3{font-size:15px}
       .post .video-info{padding:52px 10px}.video-info p{font-size:12px}
       .video-top{padding:7px;flex-wrap:wrap;gap:4px}.badge,.views{font-size:10px}
       .contact-panel{padding:14px}
     }
     @media(max-width:360px){.section-head{flex-wrap:wrap;gap:5px}}
+    #shuffleButton:hover,#shuffleButton:focus-visible{color:var(--cyan)}
+    html:has(#shuffle[open]){overflow:hidden}
+    #shuffle{width:min(400px,94vw);max-height:94dvh;padding:0;background:#080808;overscroll-behavior:contain}
+    #shuffle::backdrop{background:#000d}
+    #shuffle .more{z-index:2;font-size:22px}
+    .reel{display:flex;flex-direction:column;justify-content:space-between;min-height:min(530px,70dvh);position:relative;isolation:isolate;padding:18px}
+    .reel img,.reel::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+    .reel::after{content:"";background:linear-gradient(#0009,transparent 24%,#0002 40%,#080808 84%);z-index:-1}
+    .reel small{font-weight:700;text-shadow:0 1px 4px black}
+    .reel h2{margin:100px 0 6px;font-size:27px;line-height:1.1}
+    .reel p{font-size:15px;margin:0}
+    .reel .tags{color:var(--cyan);font-size:13px;gap:10px}
+    .shuffle-actions{display:flex;gap:10px;padding:0 16px 16px}
+    .shuffle-actions>*{flex:1;text-align:center;white-space:nowrap;font-size:14px;padding:13px 4px}
+    @media(prefers-reduced-motion:no-preference){
+      .reel.enter{animation:slideUp .2s ease-out}
+      @keyframes slideUp{from{transform:translateY(18px);opacity:.4}}
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top"><i class="fa-brands fa-tiktok"></i><span>PeteTok</span></a>
     <div class="searchbar"><input id="globalSearch" type="search" placeholder="Search Peter's projects, skills, or experience" aria-label="Search portfolio"><button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></div>
-    <div class="top-actions"><a class="icon-btn hide-mobile" href="https://github.com/PLIAN78" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a class="icon-btn hide-mobile" href="https://www.linkedin.com/in/yishuolian/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><button class="icon-btn" id="themePulse" aria-label="Animate theme"><i class="fa-solid fa-bolt"></i></button></div>
+    <div class="top-actions"><a class="icon-btn hide-mobile" href="https://github.com/PLIAN78" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a><a class="icon-btn hide-mobile" href="https://www.linkedin.com/in/yishuolian/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a><button class="icon-btn" id="shuffleButton" title="Shuffle projects" aria-label="Shuffle projects" aria-haspopup="dialog" aria-controls="shuffle"><i class="fa-solid fa-bolt"></i></button></div>
   </header>
   <aside class="sidebar">
     <nav>
@@ -133,6 +151,22 @@
         <div class="profile-actions"><a class="follow-btn" href="https://drive.google.com/file/d/1fMhVVewLpnuU04fq77oEHgQ5htbbU8tZ/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-lines"></i> Résumé</a><a aria-label="GitHub" class="outline-btn" href="https://github.com/PLIAN78" target="_blank"><i class="fa-brands fa-github"></i></a><a aria-label="LinkedIn" class="outline-btn" href="https://www.linkedin.com/in/yishuolian/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></div>
       </section>
       <section id="projects"><div class="section-head"><div class="section-head-left"><h2>Featured posts</h2></div><label class="sort-wrap"><span class="sr-only">Sort posts</span><i class="fa-solid fa-arrow-down-wide-short"></i><select class="sort-select" id="sortSelect"><option value="featured">Featured</option><option value="internship">Internships</option><option value="project">Projects</option><option value="experience">Experience</option><option value="hustle">Hustles</option><option value="az">A–Z</option><option value="clicks">Most clicked</option></select></label></div><div class="video-grid" id="portfolioGrid"></div></section>
+      <dialog id="shuffle" aria-labelledby="shuffleTitle">
+        <form method="dialog"><button class="more" aria-label="Close shuffle">×</button></form>
+        <div class="reel">
+          <img alt="" draggable="false">
+          <small><i class="fa-solid fa-shuffle"></i> Project shuffle</small>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 id="shuffleTitle"></h2>
+            <p></p>
+            <div class="tags"></div>
+          </div>
+        </div>
+        <div class="shuffle-actions">
+          <a class="follow-btn" target="_blank" rel="noopener noreferrer">Open project ↗</a>
+          <button type="button" class="outline-btn" autofocus>Shuffle again ↓</button>
+        </div>
+      </dialog>
       <dialog id="details" aria-labelledby="detailTitle">
         <form method="dialog"><button class="more" aria-label="Close details">×</button></form>
         <h2 id="detailTitle"></h2><p></p><p></p><div class="tags"></div>
@@ -230,7 +264,51 @@
     })}
     document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.category').forEach(b=>b.classList.remove('active'));btn.classList.add('active');active=btn.dataset.filter;render()}));search.addEventListener('input',render);sortSelect.addEventListener('change',render);
     document.querySelectorAll('.nav-item').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));link.classList.add('active');const navFilter=link.dataset.navFilter;if(navFilter){active=navFilter;document.querySelectorAll('.category').forEach(b=>b.classList.toggle('active',b.dataset.filter===navFilter));render();}}));
-    document.getElementById('themePulse').addEventListener('click',()=>{document.documentElement.animate([{filter:'hue-rotate(0deg)'},{filter:'hue-rotate(25deg)'},{filter:'hue-rotate(0deg)'}],{duration:650})});
+    const shuffle = document.getElementById('shuffle');
+    const reel = shuffle.querySelector('.reel');
+    const cover = reel.querySelector('img');
+    const openProject = shuffle.querySelector('a');
+    const projects = items.filter(item => item.type === 'project');
+    let remaining = [], currentProject, startTouch;
+    function nextProject() {
+      if (!remaining.length) remaining = [...projects];
+      const choices = remaining.length > 1 ? remaining.filter(p => p !== currentProject) : remaining;
+      currentProject = choices[Math.floor(Math.random() * choices.length)];
+      remaining.splice(remaining.indexOf(currentProject), 1);
+      cover.hidden = false;
+      cover.src = currentProject.img;
+      reel.querySelector('h2').textContent = currentProject.title;
+      reel.querySelector('p').textContent = currentProject.desc;
+      reel.querySelector('.tags').textContent = currentProject.tags.map(tag => '#' + tag.replaceAll(' ', '')).join(' ');
+      openProject.href = currentProject.href;
+      reel.classList.remove('enter');
+      void reel.offsetWidth;
+      reel.classList.add('enter');
+    }
+    cover.addEventListener('error', () => { cover.hidden = true; });
+    document.getElementById('shuffleButton').addEventListener('click', () => {
+      nextProject();
+      shuffle.showModal();
+    });
+    shuffle.querySelector('.outline-btn').addEventListener('click', nextProject);
+    openProject.addEventListener('click', () => countClick(currentProject));
+    openProject.addEventListener('auxclick', e => { if (e.button === 1) countClick(currentProject); });
+    shuffle.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (!e.repeat) nextProject();
+      }
+    });
+    reel.addEventListener('touchstart', e => {
+      startTouch = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    reel.addEventListener('touchend', e => {
+      if (!startTouch || shuffle.scrollHeight > shuffle.clientHeight + 1) return;
+      const end = e.changedTouches[0];
+      const dy = startTouch.clientY - end.clientY;
+      if (dy > 48 && dy > Math.abs(startTouch.clientX - end.clientX)) nextProject();
+      startTouch = null;
+    }, {passive:true});
     render();loadClicks();
   </script>
 </body>
